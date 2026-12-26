@@ -1,0 +1,77 @@
+{
+  "practice": {
+    "name": "Oakwood Family Dental",
+    "fictional": true,
+    "tagline": "Gentle dental care for the whole family",
+    "summary": "A family dental practice in Richmond caring for adults and children. Check ups, hygiene, repairs and cosmetic treatments, explained clearly at every step.",
+    "phone": "020 7946 0527",
+    "phone_e164": "+442079460527",
+    "email": "hello@oakwood-dental.example",
+    "address": "14 Kew Road, Richmond, London TW9 2NA",
+    "transport": "Five minutes on foot from Richmond station (District line, Overground and South Western Railway). Two hour pay and display parking on Kew Road.",
+    "accessibility": "Step free entrance and a ground floor surgery. Tell us if you need extra time or support.",
+    "rating": "4.9 out of 5 from 324 sample reviews",
+    "languages": ["English", "Yoruba", "Hindi", "Polish"],
+    "page": "./#visit"
+  },
+  "hours": [
+    { "day": "monday", "label": "Monday", "open": "08:00", "close": "18:00" },
+    { "day": "tuesday", "label": "Tuesday", "open": "08:00", "close": "18:00" },
+    { "day": "wednesday", "label": "Wednesday", "open": "08:00", "close": "18:00" },
+    { "day": "thursday", "label": "Thursday", "open": "08:00", "close": "20:00" },
+    { "day": "friday", "label": "Friday", "open": "08:00", "close": "18:00" },
+    { "day": "saturday", "label": "Saturday", "open": "09:00", "close": "13:00" },
+    { "day": "sunday", "label": "Sunday", "open": null, "close": null }
+  ],
+  "lunch": { "start": "13:00", "end": "14:00", "note": "No appointments from 1pm to 2pm on weekdays." },
+  "services": [
+    { "id": "checkup", "name": "Check up", "minutes": 30, "price_gbp": 65, "description": "A thorough examination of teeth, gums and mouth, with advice and a plan if anything needs doing. X rays when needed are included.", "who": "Adults" },
+    { "id": "hygiene", "name": "Hygiene clean", "minutes": 30, "price_gbp": 75, "description": "Professional scale and polish with our hygienist, plus simple advice for a fresher, healthier smile.", "who": "Adults and teenagers" },
+    { "id": "children", "name": "Children's check up", "minutes": 30, "price_gbp": 0, "description": "Friendly, patient visits that help children feel relaxed in the chair. Free for under 16s when a parent or guardian is a patient with us.", "who": "Children under 16" },
+    { "id": "filling", "name": "Filling or repair", "minutes": 60, "price_gbp": 140, "description": "Natural looking, tooth coloured repairs for chipped, worn or decayed teeth. Price is from 140 GBP per tooth and is confirmed at your check up.", "who": "Adults and children" },
+    { "id": "whitening", "name": "Whitening consultation", "minutes": 60, "price_gbp": 50, "description": "A planning visit for professional whitening. We check your teeth are healthy, explain the options and give you a written quote. Home whitening kits start at 295 GBP.", "who": "Adults over 18" },
+    { "id": "nervous", "name": "Nervous patient consultation", "minutes": 60, "price_gbp": 65, "description": "Extra time, clear explanations and a calm pace if you feel anxious. We talk first and only look when you are ready.", "who": "Adults and teenagers" },
+    { "id": "emergency", "name": "Emergency appointment", "minutes": 30, "price_gbp": 95, "description": "Same week help for toothache, swelling, a broken tooth or a lost filling. Call us first if you are in severe pain.", "who": "Anyone" }
+  ],
+  "clinicians": [
+    { "id": "okafor", "name": "Dr Amara Okafor", "role": "Dentist", "bio": "Principal dentist with a special interest in nervous patients and cosmetic dentistry. Speaks English and Yoruba.", "services": ["checkup", "filling", "whitening", "nervous", "children"] },
+    { "id": "hale", "name": "Dr James Hale", "role": "Dentist", "bio": "Family dentist who loves seeing children and handles most of our emergency appointments.", "services": ["checkup", "filling", "children", "emergency"] },
+    { "id": "patel", "name": "Priya Patel", "role": "Hygienist", "bio": "Hygienist and therapist. Speaks English and Hindi.", "services": ["hygiene"] }
+  ],
+  "rota": {
+    "okafor": ["monday", "tuesday", "thursday", "friday", "saturday"],
+    "hale": ["monday", "wednesday", "thursday", "friday"],
+    "patel": ["tuesday", "wednesday", "thursday", "saturday"]
+  },
+  "booking_rules": {
+    "slot_minutes": 30,
+    "horizon_days": 14,
+    "hold_minutes": 10,
+    "min_notice_minutes": 120,
+    "busy_ratio": 0.42
+  },
+  "policies": [
+    { "id": "cancellation", "title": "Changing or cancelling", "text": "Please give at least 24 hours notice to change or cancel. Missed appointments or later cancellations may be charged 25 GBP." },
+    { "id": "payment", "title": "Paying", "text": "We are a private practice. You pay at the end of each visit by card, Apple Pay or Google Pay. We do not take cash. Treatment over 500 GBP can be spread over 6 months interest free." },
+    { "id": "insurance", "title": "Insurance", "text": "We give you an itemised receipt to claim back from Bupa, AXA, Vitality, Simplyhealth and Denplan. We do not bill insurers directly." },
+    { "id": "new_patients", "title": "New patients", "text": "New patients are welcome. Your first visit is a check up. Please arrive 10 minutes early to fill in a short medical history form." },
+    { "id": "children", "title": "Children", "text": "Children's check ups are free for under 16s when a parent or guardian is a patient with us. A parent or guardian must stay with children under 16." },
+    { "id": "online_booking", "title": "Online booking", "text": "You can book check ups, hygiene cleans, children's check ups, fillings, whitening and nervous patient consultations online. For emergencies, call so we can triage you." }
+  ],
+  "faqs": [
+    { "q": "How often should I have a dental check up?", "a": "Most people are seen every six to twelve months, but the right gap depends on your teeth and gums. Your dentist will recommend an interval at your check up." },
+    { "q": "What age should my child first visit the dentist?", "a": "Bring children in once their first teeth appear, and certainly by their first birthday. Early visits help them feel comfortable and let us spot any problems early." },
+    { "q": "Do you see nervous patients?", "a": "Yes. Book a nervous patient consultation for a longer, calmer first visit. We explain every step, agree a stop signal, and go at your pace." },
+    { "q": "Do you offer emergency appointments?", "a": "Yes, we keep emergency appointments every weekday. Call 020 7946 0527 first so we can triage you. If you have swelling that affects breathing or swallowing, call 999 or go to A and E." },
+    { "q": "Is there parking?", "a": "There is two hour pay and display parking on Kew Road, and Richmond station is five minutes away on foot." },
+    { "q": "Do you take NHS patients?", "a": "No. Oakwood Family Dental is a private practice. Our prices are listed on this page and we explain every cost before treatment." },
+    { "q": "Is whitening safe?", "a": "Professional whitening is safe when planned by a dentist. We check your teeth and gums first at a whitening consultation and explain what results to expect." }
+  ],
+  "not_supported": [
+    "Online payment or deposits",
+    "Prescriptions or medical advice in chat",
+    "Billing insurers directly",
+    "Sending real emails or texts from this demo",
+    "Booking emergency appointments online"
+  ]
+}
