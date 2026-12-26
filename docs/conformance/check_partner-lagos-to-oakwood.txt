@@ -1,0 +1,39 @@
+Partner network: https://agentdesk-oakwood.pages.dev/oakwood_dental
+Caller origin: https://agentdesk-lagos.pages.dev
+Read: https://agentdesk-oakwood.pages.dev/agent-manifest.json (200)
+Read: https://agentdesk-oakwood.pages.dev/oakwood_dental.network.json (200)
+Read: https://agentdesk-oakwood.pages.dev/links.json (200)
+Read: https://agentdesk-oakwood.pages.dev/bridge/action-bridge (200)
+Read: https://agentdesk-oakwood.pages.dev/runtime/action-bridge.js (200)
+Read: https://agentdesk-oakwood.pages.dev/bridge/agent-manifest.json (200)
+Read: https://agentdesk-oakwood.pages.dev/bridge/bridge-actions.js (200)
+
+What the partner's network can reach. It runs in this site's visitor's browser, on the visitor's key, and its instructions read every request.
+Its bridge loads https://agentdesk-oakwood.pages.dev/bridge/bridge-actions.js. The partner's agents get the reads in it that list this site's origin or "*" in callerOrigins, are in the partner's actions.agentTools, and that each agent lists in its tools. Each runs in a hidden frame on the partner's origin.
+Its front agent's instructions start: "You are the receptionist on the Oakwood Family Dental website, a family dental practice in Richmond, London. You help patients, and other sites' assistants, with services, prices, opening hours, clinicians, policies and appointments."
+It runs on the visitor's model, or else this site's front-agent model, within this site's step limit. Below are the models it names:
+  - oakwood_receptionist (front agent): model alibaba/qwen3.8-flash, max_steps 10
+      website action get_practice_info, if the partner's bridge shares it with this site
+      website action find_slots, if the partner's bridge shares it with this site
+      website action book_appointment, if the partner's bridge shares it with this site
+  - booking_desk: model alibaba/qwen3.8-flash, max_steps 10
+      website action get_practice_info, if the partner's bridge shares it with this site
+      website action find_slots, if the partner's bridge shares it with this site
+      website action hold_slot, if the partner's bridge shares it with this site
+      website action release_hold, if the partner's bridge shares it with this site
+      website action get_my_booking, if the partner's bridge shares it with this site
+      website action confirm_booking, if the partner's bridge shares it with this site
+  - follow_up_desk: model alibaba/qwen3.8-flash, max_steps 10
+      website action get_practice_info, if the partner's bridge shares it with this site
+      website action get_my_booking, if the partner's bridge shares it with this site
+      website action draft_follow_ups, if the partner's bridge shares it with this site
+  links.json: none
+
+Add to this site:
+  allowed_peers in agent-manifest.json: "https://agentdesk-oakwood.pages.dev"
+  tools of the calling agent: "https://agentdesk-oakwood.pages.dev/oakwood_dental"
+  link_labels in the .hocon: "https://agentdesk-oakwood.pages.dev/oakwood_dental": "Oakwood Family Dental front desk" (suggested; write your own)
+  Tool name the model sees: oakwood_dental
+
+WARNING: The bridge page at https://agentdesk-oakwood.pages.dev/bridge/action-bridge.html redirects to https://agentdesk-oakwood.pages.dev/bridge/action-bridge. The runtime follows it.
+OK: https://agentdesk-oakwood.pages.dev/oakwood_dental can be called from https://agentdesk-lagos.pages.dev.

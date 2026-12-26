@@ -1,0 +1,36 @@
+PASS public file agent-manifest.json  (keys: brand, networks, llm_router, allowed_peers)
+PASS public file oakwood_dental.network.json  (keys: metadata, llm_config, max_steps, cruse)
+PASS public file links.json  (keys: version, networks)
+PASS public file .well-known/nsdeploy.json  (keys: protocol, exports, imports, link_updates)
+PASS public file agent-manifest.json  (keys: brand, networks, llm_router, allowed_peers)
+PASS public file lagos_concierge.network.json  (keys: metadata, llm_config, max_steps, cruse)
+PASS public file links.json  (keys: version, networks)
+PASS A boots in demo mode
+PASS A Q&A: Thursday hours and check up price from page facts  (Thursday: 8am to 8pm. No appointments from 1pm to 2pm.
+
+Check up: 65 GBP, 30 minutes. A th)
+PASS A Q&A: nervous patients answer  (Yes. Book a nervous patient consultation for a longer, calmer first visit. We explain ever)
+PASS A Q&A: declines what the practice cannot do  (We cannot take online payment or deposits. We are a private practice. You pay at the end o)
+PASS A booking: booking desk holds a slot and the page shows it  (Holding Check up on Thursday, 31 December 2026 at 9:30am with Dr Amara Okafor (Dentist), 65 GBP, for)
+PASS A booking: runtime asks before the irreversible booking
+PASS A booking: confirmed with a reference, page updated  (Booked. Reference OD-NRVFK: Check up on Thursday, 31 December 2026 at 9:30am wit)
+PASS A follow-up agent: reminder and review drafts in the outbox  (Drafted for OD-NRVFK (email), saved in the Follow-up outbox, not sent.)
+PASS A no page errors
+PASS B boots in demo mode
+PASS B consent card names the partner and the request before contact
+PASS B nothing sent to Site A before consent  (0 requests)
+PASS B discovered A via manifest and exact network URL after consent  (/agent-manifest.json, /oakwood_dental.network.json, /bridge/agent-manifest.json, /bridge/agent-manifest.json, /bridge/agent-manifest.json)
+PASS B booking finished in Oakwood's own window
+PASS B trip planner agent added the appointment to the plan
+PASS B reply confirms booking via A  (Done. Oakwood Family Dental, an agent site in Richmond, booked your check up for Thursday, 31 Decemb)
+PASS B reference arrives only as private context
+PASS B discovery panel reads A's manifest
+PASS A's own page shows the booking made from B  (Confirmed via agentdesk-lagos.pages.dev Check up, Thu 31 Dec at 9:30am  Dr Amara Okafor (D)
+PASS B no page errors
+PASS Decline: no contact with Site A and an honest reply  (Oakwood Family Dental did not answer: The user declined to contact agentdesk-oakwood.pages)
+PASS A no em or en dashes in visible text
+PASS A mobile: no sideways scroll  (overflow 0px)
+PASS B no em or en dashes in visible text
+PASS B mobile: no sideways scroll  (overflow 0px)
+
+32 passed, 0 failed

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Segoe UI, DM Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b45309"/></marker>
+  </defs>
+  <rect width="1200" height="760" fill="#fbfbf8"/>
+  <text x="600" y="38" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">AgentDesk architecture: two open agentic websites, one visitor browser</text>
+  <text x="600" y="62" text-anchor="middle" font-size="14" fill="#475569">Worldwide Agentic Web MVP profile 0.3. Agents are public data, run in the browser, use the visitor's chosen router, and compose across origins with consent.</text>
+
+  <!-- Site A hosting -->
+  <rect x="30" y="90" width="340" height="300" rx="18" fill="#e7f5f2" stroke="#0f766e" stroke-width="2"/>
+  <text x="50" y="120" font-size="17" font-weight="700" fill="#0b5a54">Site A: Oakwood Family Dental</text>
+  <text x="50" y="140" font-size="12.5" fill="#0b5a54">agentdesk-oakwood.pages.dev (Cloudflare Pages)</text>
+  <g font-size="12.5" fill="#0f172a">
+    <rect x="50" y="155" width="300" height="26" rx="7" fill="#fff"/><text x="60" y="173">agent-manifest.json (CORS *)</text>
+    <rect x="50" y="186" width="300" height="26" rx="7" fill="#fff"/><text x="60" y="204">oakwood_dental.network.json (3 agents)</text>
+    <rect x="50" y="217" width="300" height="26" rx="7" fill="#fff"/><text x="60" y="235">runtime/ (browser agent runtime)</text>
+    <rect x="50" y="248" width="300" height="26" rx="7" fill="#fff"/><text x="60" y="266">site-actions.js + data/clinic.json</text>
+    <rect x="50" y="279" width="300" height="26" rx="7" fill="#fff"/><text x="60" y="297">bridge/: shared reads + booking window</text>
+    <rect x="50" y="310" width="300" height="26" rx="7" fill="#fff"/><text x="60" y="328">links.json, .well-known/nsdeploy*.json</text>
+    <rect x="50" y="341" width="300" height="26" rx="7" fill="#fef3c7"/><text x="60" y="359">/demo-llm/v1: scripted demo router (mock)</text>
+  </g>
+
+  <!-- Site B hosting -->
+  <rect x="830" y="90" width="340" height="300" rx="18" fill="#f3ecda" stroke="#14532d" stroke-width="2"/>
+  <text x="850" y="120" font-size="17" font-weight="700" fill="#14532d">Site B: Lagos Concierge</text>
+  <text x="850" y="140" font-size="12.5" fill="#14532d">agentdesk-lagos.pages.dev (separate origin)</text>
+  <g font-size="12.5" fill="#0f172a">
+    <rect x="850" y="155" width="300" height="26" rx="7" fill="#fff"/><text x="860" y="173">agent-manifest.json (allowed_peers: Site A)</text>
+    <rect x="850" y="186" width="300" height="26" rx="7" fill="#fff"/><text x="860" y="204">lagos_concierge.network.json (2 agents)</text>
+    <rect x="850" y="217" width="300" height="26" rx="7" fill="#fff"/><text x="860" y="235">tool: https://agentdesk-oakwood.pages.dev/</text>
+    <text x="860" y="250">      oakwood_dental (peer network URL)</text>
+    <rect x="850" y="262" width="300" height="26" rx="7" fill="#fff"/><text x="860" y="280">site-actions.js (trip plan)</text>
+    <rect x="850" y="293" width="300" height="26" rx="7" fill="#fff"/><text x="860" y="311">runtime/ (same browser runtime)</text>
+    <rect x="850" y="324" width="300" height="26" rx="7" fill="#fef3c7"/><text x="860" y="342">/demo-llm/v1: scripted demo router (mock)</text>
+  </g>
+
+  <!-- Browser -->
+  <rect x="200" y="430" width="800" height="300" rx="20" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="220" y="460" font-size="17" font-weight="700" fill="#0f172a">Visitor's browser tab on Site B (all agent execution happens here)</text>
+  <rect x="610" y="475" width="370" height="235" rx="14" fill="#f3ecda"/>
+  <text x="625" y="500" font-size="14" font-weight="700" fill="#14532d">Lagos network</text>
+  <text x="625" y="522" font-size="12.5">concierge (front agent)</text>
+  <text x="625" y="542" font-size="12.5">  > website_get_trip_plan (site action)</text>
+  <text x="625" y="562" font-size="12.5">  > trip_planner > website_add_to_plan</text>
+  <text x="625" y="582" font-size="12.5">  > oakwood_dental (peer network tool)</text>
+  <rect x="625" y="598" width="340" height="48" rx="10" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="635" y="618" font-size="12.5" fill="#92400e">1. Consent card: origin + request text</text>
+  <text x="635" y="636" font-size="12.5" fill="#92400e">nothing is fetched from Site A before Allow</text>
+  <text x="625" y="670" font-size="12.5">sly_data: to_downstream false,</text>
+  <text x="625" y="690" font-size="12.5">from_downstream / to_upstream [appointment_code]</text>
+
+  <rect x="220" y="475" width="370" height="235" rx="14" fill="#e7f5f2"/>
+  <text x="235" y="500" font-size="14" font-weight="700" fill="#0b5a54">Oakwood network, loaded as a peer</text>
+  <text x="235" y="522" font-size="12.5">oakwood_receptionist (front agent)</text>
+  <text x="235" y="542" font-size="12.5">  > website_find_slots (hidden bridge frame,</text>
+  <text x="235" y="560" font-size="12.5">     runs on Site A's origin, read)</text>
+  <text x="235" y="580" font-size="12.5">  > website_book_appointment (Site A's own</text>
+  <text x="235" y="598" font-size="12.5">     window, visitor types details there)</text>
+  <text x="235" y="622" font-size="12.5">Runs on Site B's router and the visitor's key.</text>
+  <text x="235" y="642" font-size="12.5">Site A never receives the key, the chat</text>
+  <text x="235" y="662" font-size="12.5">or private context. Only the booking</text>
+  <text x="235" y="682" font-size="12.5">reference returns, as private context.</text>
+
+  <!-- Arrows -->
+  <path d="M1000 390 C 1000 420, 900 430, 880 470" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1010" y="420" font-size="12" fill="#334155">page, network, runtime</text>
+  <path d="M310 390 C 310 420, 330 440, 340 470" fill="none" stroke="#b45309" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#arrg)"/>
+  <text x="40" y="404" font-size="12" fill="#b45309">2. after Allow: GET agent-manifest.json,</text>
+  <text x="40" y="420" font-size="12" fill="#b45309">exact name, GET + validate network, bridge</text>
+
+  <!-- Router box -->
+  <rect x="440" y="110" width="320" height="170" rx="16" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="600" y="138" text-anchor="middle" font-size="15" font-weight="700" fill="#3730a3">Model router (pluggable)</text>
+  <text x="600" y="162" text-anchor="middle" font-size="12.5" fill="#1e1b4b">No key: Site B's scripted demo router</text>
+  <text x="600" y="182" text-anchor="middle" font-size="12.5" fill="#1e1b4b">With a key (BYOK): Otari, Groq, OpenRouter,</text>
+  <text x="600" y="200" text-anchor="middle" font-size="12.5" fill="#1e1b4b">OpenAI or any OpenAI compatible endpoint</text>
+  <text x="600" y="224" text-anchor="middle" font-size="12.5" fill="#1e1b4b">Key stays in the browser and goes</text>
+  <text x="600" y="242" text-anchor="middle" font-size="12.5" fill="#1e1b4b">only to this router, never to Site A</text>
+  <path d="M600 430 L600 285" fill="none" stroke="#4338ca" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="608" y="360" font-size="12" fill="#4338ca">chat completions (both networks)</text>
+</svg>
