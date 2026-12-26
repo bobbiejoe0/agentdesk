@@ -1,0 +1,10 @@
+{
+  "name": "agentdesk",
+  "private": true,
+  "type": "module",
+  "description": "Two open agentic websites (Oakwood Family Dental and Lagos Concierge) that follow the Worldwide Agentic Web MVP spec.",
+  "license": "MIT",
+  "scripts": {
+    "test:model": "node --test tests/demo-model.test.mjs"
+  }
+}
