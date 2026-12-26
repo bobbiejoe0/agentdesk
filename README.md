@@ -94,4 +94,4 @@ To run your own copy, change the two `pages.dev` origins in `sites/lagos/public/
 
 ## Credits and license
 
-Made by Testimony Emmanuel ([bobbiejoe0](https://github.com/bobbiejoe0)). MIT licensed, see [LICENSE](LICENSE). The browser runtime is the agentify-website skill's copy of nsDeploy (Apache 2.0); see [NOTICE.md](NOTICE.md). Both businesses are fictional.
+Made by Olarinre Blessing ([bobbiejoe0](https://github.com/bobbiejoe0)). MIT licensed, see [LICENSE](LICENSE). The browser runtime is the agentify-website skill's copy of nsDeploy (Apache 2.0); see [NOTICE.md](NOTICE.md). Both businesses are fictional.
