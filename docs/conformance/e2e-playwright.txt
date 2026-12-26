@@ -13,8 +13,8 @@ PASS A Q&A: nervous patients answer  (Yes. Book a nervous patient consultation f
 PASS A Q&A: declines what the practice cannot do  (We cannot take online payment or deposits. We are a private practice. You pay at the end o)
 PASS A booking: booking desk holds a slot and the page shows it  (Holding Check up on Thursday, 31 December 2026 at 9:30am with Dr Amara Okafor (Dentist), 65 GBP, for)
 PASS A booking: runtime asks before the irreversible booking
-PASS A booking: confirmed with a reference, page updated  (Booked. Reference OD-NRVFK: Check up on Thursday, 31 December 2026 at 9:30am wit)
-PASS A follow-up agent: reminder and review drafts in the outbox  (Drafted for OD-NRVFK (email), saved in the Follow-up outbox, not sent.)
+PASS A booking: confirmed with a reference, page updated  (Booked. Reference OD-JDQG5: Check up on Thursday, 31 December 2026 at 9:30am wit)
+PASS A follow-up agent: reminder and review drafts in the outbox  (Drafted for OD-JDQG5 (email), saved in the Follow-up outbox, not sent.)
 PASS A no page errors
 PASS B boots in demo mode
 PASS B consent card names the partner and the request before contact
