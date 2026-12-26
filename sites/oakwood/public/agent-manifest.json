@@ -1,0 +1,88 @@
+{
+  "brand": "Oakwood Family Dental front desk",
+  "networks": [
+    {
+      "name": "oakwood_dental",
+      "front_man": "oakwood_receptionist",
+      "hocon": "./oakwood_dental.network.json",
+      "description": "Ask Oakwood Family Dental about services, prices, hours and policies, find and hold a free time, confirm a booking and draft reminder and review messages.",
+      "tags": [
+        "agentified-website",
+        "dentist",
+        "booking",
+        "agentdesk"
+      ],
+      "sample_queries": [
+        "What are your opening hours on Thursday, and how much is a check up?",
+        "Do you see nervous patients?",
+        "Find me a check up next Tuesday morning and hold the first time.",
+        "Confirm it for Ada Lovelace, ada@example.com.",
+        "Draft the reminder and the review request for my booking.",
+        "Can I pay a deposit online?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "/demo-llm/v1",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "note": "base_url is a deterministic scripted demo router (no real model, no key, no cost). Add your own key in AI model settings to run the same network on a real OpenAI-compatible model: Otari, Groq, OpenRouter, OpenAI and others."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. Other agent sites may call this network; its action bridge shares two reads with every site and one booking write with https://agentdesk-lagos.pages.dev only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "oakwood_dental",
+    "front_man": "oakwood_receptionist",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "oakwood_dental",
+        "front_man": "oakwood_receptionist",
+        "aliases": [
+          "oakwood_dental",
+          "oakwood_receptionist"
+        ],
+        "url": "oakwood_dental"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_practice_info",
+      "find_slots",
+      "hold_slot",
+      "release_hold",
+      "get_my_booking",
+      "confirm_booking",
+      "draft_follow_ups",
+      "book_appointment"
+    ]
+  }
+}
