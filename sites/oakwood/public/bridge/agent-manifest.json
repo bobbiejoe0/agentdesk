@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "oakwood_dental"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
