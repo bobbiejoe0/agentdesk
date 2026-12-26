@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oakwood Family Dental · Richmond dentist with an open agentic front desk</title>
+  <meta name="description" content="Fictional family dentist in Richmond, London. Its AI front desk is an open agent network: public JSON, a browser runtime, your own model key, and other agent sites can book through it.">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent site manifest">
+  <link rel="preload" href="fonts/DMSans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/practice-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="ribbon">
+    <div class="wrap">
+      <span><b>Fictional practice</b> for AgentDesk, an Open Agentic Web demo by Testimony Emmanuel.</span>
+      <span class="ribbon-links">
+        <a href="agent-manifest.json">agent-manifest.json</a>
+        <a href="oakwood_dental.network.json">network JSON</a>
+        <a href="runtime/index.js">runtime</a>
+        <a href="#how">How it works</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="top">
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span class="mono">OF</span><span class="brandname">Oakwood Family Dental</span></a>
+      <nav aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#book">Book online</a>
+        <a href="#assistant">Front desk AI</a>
+        <a href="#visit">Visit</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <a class="btn primary small" href="tel:+442079460527">020 7946 0527</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="bg">
+        <picture>
+          <source media="(max-width:640px)" srcset="img/6627447-720x1080.webp" width="720" height="1080">
+          <img src="img/6627447-1600x900.webp" srcset="img/6627447-800x450.webp 800w, img/6627447-1600x900.webp 1600w" sizes="100vw" width="1600" height="900" alt="Dentist adjusting the light over a patient" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="shade"></div>
+      <div class="wrap hero-inner">
+        <div>
+          <span class="eyebrow light">Dentist in Richmond, London</span>
+          <h1>Gentle dental care for the <em>whole family</em></h1>
+          <p class="lead">Check ups, hygiene, repairs and whitening, explained clearly at every step. Book online in a few taps, or let our front desk agents find, hold and book a time for you.</p>
+          <div class="ctas">
+            <a class="btn primary" href="#book">Book online</a>
+            <a class="btn glass" href="#assistant">Ask the front desk AI</a>
+          </div>
+          <ul class="badges">
+            <li><b>4.9</b> sample rating, 324 reviews</li>
+            <li>Open 6 days, late Thursdays</li>
+            <li>Nervous patients welcome</li>
+          </ul>
+        </div>
+        <aside class="hcard">
+          <span class="eyebrow">Agentic front desk</span>
+          <h2>Three agents, one desk</h2>
+          <ol class="agents-mini">
+            <li><b>Receptionist</b><span>Answers from this page's own facts</span></li>
+            <li><b>Booking desk</b><span>Finds, holds and confirms real slots</span></li>
+            <li><b>Follow-up desk</b><span>Drafts reminders and review requests</span></li>
+          </ol>
+          <a class="btn primary wide" href="#assistant">Try it, no key needed</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec" id="services">
+      <div class="wrap">
+        <div class="sec-h">
+          <span class="eyebrow">What we do</span>
+          <h2>Services and prices</h2>
+          <p>Clear prices, on time, and never rushed. Every service below can be booked online.</p>
+        </div>
+        <div class="svc-grid" id="service-cards"></div>
+      </div>
+    </section>
+
+    <section class="sec band" id="book">
+      <div class="wrap">
+        <div class="sec-h">
+          <span class="eyebrow">Book online</span>
+          <h2>Pick a time that suits you</h2>
+          <p>Live availability for the next 14 days. Your front desk agent uses this same calendar, so anything it holds or books appears here instantly.</p>
+        </div>
+        <div class="booker">
+          <div class="picker panel">
+            <div class="picker-controls">
+              <label class="field">Service
+                <select id="bk-service" aria-label="Service"></select>
+              </label>
+              <div class="seg" role="group" aria-label="Part of day">
+                <button type="button" data-part="any">Any time</button>
+                <button type="button" data-part="morning">Morning</button>
+                <button type="button" data-part="afternoon">Afternoon</button>
+                <button type="button" data-part="evening">Evening</button>
+              </div>
+            </div>
+            <div class="days" id="bk-days" aria-label="Day"></div>
+            <h3 class="day-label" id="bk-day-label"></h3>
+            <div class="times" id="bk-times"></div>
+            <p class="fine">Tap a time to hold it for 10 minutes, then confirm with the patient's name and email. Fictional practice: nothing is charged. <button type="button" class="linkish" id="bk-reset">Reset demo bookings</button></p>
+          </div>
+          <aside class="panel booking-card" id="booking-card" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <div class="sec-h">
+          <span class="eyebrow">Front desk AI</span>
+          <h2 id="assistant-heading">Ask Oakwood Family Dental</h2>
+          <p>Ask about services, prices and hours, or ask for a time and the agents will hold and book it on this page. You confirm every booking in a dialog before it happens.</p>
+        </div>
+        <div class="assistant-meta">
+          <span class="mode-badge" id="mode-badge" data-mode="loading">Loading the agent runtime</span>
+          <span class="assistant-note">Your messages and this page's data go to the model router shown in AI model settings. In demo mode that is this site's scripted router. Your own key, if you add one, stays in this browser and goes only to the provider you choose.</span>
+        </div>
+        <div class="prompts" aria-label="Try one">
+          <button type="button" data-prompt="What are your opening hours on Thursday, and how much is a check up?">Hours and prices</button>
+          <button type="button" data-prompt="Do you see nervous patients?">Nervous patients</button>
+          <button type="button" data-prompt="Find me a check up on Thursday morning and hold the first free time.">Hold a check up</button>
+          <button type="button" data-prompt="Confirm it for Ada Lovelace, ada@example.com">Confirm booking</button>
+          <button type="button" data-prompt="Draft the reminder and the review request for my booking.">Draft follow-ups</button>
+          <button type="button" data-prompt="Can I pay a deposit online?">Something we cannot do</button>
+        </div>
+        <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band" id="outbox">
+      <div class="wrap">
+        <div class="sec-h">
+          <span class="eyebrow">Follow-up outbox</span>
+          <h2>Drafts for the practice team</h2>
+          <p>The follow-up agent writes a reminder for the day before and a review request for the day after. They wait here for a human to review. Nothing is sent.</p>
+        </div>
+        <div class="outbox" id="outbox-list"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="team">
+      <div class="wrap two">
+        <div>
+          <span class="eyebrow">The team</span>
+          <h2>Calm, clear and on time</h2>
+          <p class="lead2">We go at your pace and explain every step, so there are no surprises in the chair. Short, friendly visits build good habits for children from the first check up.</p>
+          <ul class="team" id="team-list"></ul>
+        </div>
+        <div class="collage">
+          <img src="img/37458081-800x1000.webp" srcset="img/37458081-400x500.webp 400w, img/37458081-800x1000.webp 800w" sizes="(max-width:1020px) 60vw, 340px" width="800" height="1000" alt="Friendly dental team in their clinic" loading="lazy">
+          <img src="img/6809652-600x450.webp" width="600" height="450" alt="Blue dental chair in a clean surgery" loading="lazy">
+          <img src="img/9062527-600x450.webp" width="600" height="450" alt="Modern white dental chair and equipment" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band" id="visit">
+      <div class="wrap visit">
+        <div class="panel">
+          <span class="eyebrow">Opening hours</span>
+          <h2>When we are open</h2>
+          <ul class="hours" id="hours-list"></ul>
+          <p class="fine">No appointments from 1pm to 2pm on weekdays. Hours can change on bank holidays.</p>
+        </div>
+        <div class="panel">
+          <span class="eyebrow">Find us</span>
+          <h2>14 Kew Road, Richmond</h2>
+          <p>London TW9 2NA. Five minutes on foot from Richmond station (District line, Overground and South Western Railway). Two hour pay and display parking on Kew Road. Step free entrance and a ground floor surgery.</p>
+          <p><a class="btn primary small" href="tel:+442079460527">Call 020 7946 0527</a></p>
+          <div class="policies" id="policy-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="wrap narrow">
+        <div class="sec-h">
+          <span class="eyebrow">Questions</span>
+          <h2>Good to know</h2>
+        </div>
+        <div id="faq-list"></div>
+      </div>
+    </section>
+
+    <section class="sec how" id="how">
+      <div class="wrap">
+        <div class="sec-h">
+          <span class="eyebrow light">How it works</span>
+          <h2>An open agentic website, not a chatbot widget</h2>
+          <p>This page follows the Worldwide Agentic Web MVP spec (profile 0.3). Its agents are public data, they run in your browser, you pick the model, and other agent sites can call them.</p>
+        </div>
+        <ol class="steps">
+          <li><b>1. Publish</b><span>The site publishes <a href="agent-manifest.json">agent-manifest.json</a> and a resolved, data only network: <a href="oakwood_dental.network.json">oakwood_dental.network.json</a> (source: <a href="oakwood_dental.hocon">oakwood_dental.hocon</a>). Both are served with CORS so any site can read them.</span></li>
+          <li><b>2. Run in the browser</b><span>The <a href="runtime/index.js">browser runtime</a> parses and validates the network, runs the receptionist, delegates to the booking and follow-up agents, and calls this page's registered site actions as tools.</span></li>
+          <li><b>3. Bring your own model</b><span>With no key, a scripted demo router plays the model so every step is deterministic. Add a Groq, OpenAI, OpenRouter or Otari key in AI model settings and the same network runs on a real model. The key never leaves your browser except to that provider.</span></li>
+          <li><b>4. Ask before acting</b><span>Holding a time runs at once and can be released. Confirming a booking is irreversible, so the runtime stops and shows you the exact details first.</span></li>
+          <li><b>5. Be called by other sites</b><span>Lagos Concierge, a separate site on another origin, finds this network by URL, loads it into its own visitor's browser after consent, and books through <a href="bridge/action-bridge.html">this site's action bridge</a>. The patient types their details in our own window, never in the other site's chat.</span></li>
+        </ol>
+        <div class="links-row">
+          <a class="btn glass" href="https://agentdesk-lagos.pages.dev/">Open Lagos Concierge</a>
+          <a class="btn glass" href="links.json">links.json</a>
+          <a class="btn glass" href=".well-known/nsdeploy.json">.well-known/nsdeploy.json</a>
+          <a class="btn glass" href="data/clinic.json">data/clinic.json</a>
+          <a class="btn glass" href="https://github.com/bobbiejoe0/agentdesk">Source on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Oakwood Family Dental is a fictional practice. Concept design by Testimony Emmanuel. Stock photography.</span>
+      <span>Part of <a href="https://github.com/bobbiejoe0/agentdesk">AgentDesk</a>, MIT licensed. Browser runtime from the agentify-website skill (Apache 2.0).</span>
+    </div>
+  </footer>
+</body>
+</html>
