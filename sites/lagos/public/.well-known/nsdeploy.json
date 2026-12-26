@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lagos_concierge",
+      "front_man": "concierge",
+      "aliases": [
+        "lagos_concierge",
+        "concierge"
+      ],
+      "url": "lagos_concierge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

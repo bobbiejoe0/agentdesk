@@ -1,0 +1,83 @@
+{
+  "brand": "Lagos Concierge",
+  "networks": [
+    {
+      "name": "lagos_concierge",
+      "front_man": "concierge",
+      "hocon": "./lagos_concierge.network.json",
+      "description": "A personal concierge for a Lagos to London trip: keeps the trip plan and books services at partner agent sites, such as a dentist in Richmond, after you agree.",
+      "tags": [
+        "agentified-website",
+        "concierge",
+        "travel",
+        "agentdesk"
+      ],
+      "sample_queries": [
+        "Book me a dental check up on the first morning of my trip.",
+        "What is on my trip plan?",
+        "Which agent sites do you work with?",
+        "Can you pay for my hotel?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "/demo-llm/v1",
+    "mock": true,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "note": "base_url is a deterministic scripted demo router (no real model, no key, no cost). Partner networks loaded by this site run on this same router, never on the partner's. Add your own key in AI model settings to use a real OpenAI-compatible model."
+  },
+  "allowed_peers": [
+    "https://agentdesk-oakwood.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers, after the visitor agrees on a consent card, plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lagos_concierge",
+    "front_man": "concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#14532d"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lagos_concierge",
+        "front_man": "concierge",
+        "aliases": [
+          "lagos_concierge",
+          "concierge"
+        ],
+        "url": "lagos_concierge"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_trip_plan",
+      "add_to_plan",
+      "remove_from_plan"
+    ]
+  }
+}

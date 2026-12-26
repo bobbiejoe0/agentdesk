@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lagos Concierge · Your London trip, handled by open agents</title>
+  <meta name="description" content="Fictional personal concierge for a Lagos to London trip. Its agents discover other agent websites by their published manifest and book through them, in your browser, with your consent.">
+  <meta name="theme-color" content="#14532d">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/json" href="agent-manifest.json" title="Agent site manifest">
+  <link rel="preload" href="fonts/Fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/concierge-page.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="ribbon">
+    <div class="wrap">
+      <span><b>Fictional concierge</b> for AgentDesk, an Open Agentic Web demo by Testimony Emmanuel.</span>
+      <span class="ribbon-links">
+        <a href="agent-manifest.json">agent-manifest.json</a>
+        <a href="lagos_concierge.network.json">network JSON</a>
+        <a href="runtime/index.js">runtime</a>
+        <a href="#how">How it works</a>
+      </span>
+    </div>
+  </div>
+
+  <header class="top">
+    <div class="wrap nav">
+      <a class="logo" href="#top"><span class="mark" aria-hidden="true"></span><span class="brandname">Lagos Concierge</span></a>
+      <nav aria-label="Main">
+        <a href="#plan">Trip plan</a>
+        <a href="#assistant">Concierge</a>
+        <a href="#discover">Agent sites</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <a class="btn gold small" href="#assistant">Ask your concierge</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap hero-inner">
+        <div>
+          <span class="eyebrow">Lagos to London, handled</span>
+          <h1>One concierge. <em>Every agent site</em> you need.</h1>
+          <p class="lead">Your concierge keeps your trip plan and works with other businesses' own AI agents. It finds them by their public agent files, asks your permission, then lets their agents book for you, right here in your browser.</p>
+          <div class="ctas">
+            <a class="btn gold" href="#assistant">Book a dentist in Richmond</a>
+            <a class="btn line" href="#discover">See how it finds agent sites</a>
+          </div>
+          <ul class="facts">
+            <li><b>0</b><span>details shared with partners</span></li>
+            <li><b>1</b><span>consent card per partner call</span></li>
+            <li><b>100%</b><span>runs in your browser</span></li>
+          </ul>
+        </div>
+        <aside class="trip panel" id="plan" aria-live="polite">
+          <div id="trip-head"></div>
+          <ol class="timeline" id="trip-items"></ol>
+          <p class="fine">Demo traveller. <button type="button" class="linkish" id="plan-reset">Reset trip plan</button></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sec" id="assistant" aria-labelledby="assistant-heading">
+      <div class="wrap">
+        <div class="sec-h">
+          <span class="eyebrow">Your concierge</span>
+          <h2 id="assistant-heading">Ask Lagos Concierge</h2>
+          <p>Ask about your trip, or ask for a dentist. The concierge reads your plan, asks before contacting Oakwood Family Dental's agent site, runs Oakwood's agents here in your browser, and adds the booking to your plan.</p>
+        </div>
+        <div class="assistant-meta">
+          <span class="mode-badge" id="mode-badge" data-mode="loading">Loading the agent runtime</span>
+          <span class="assistant-note">Partner sites get only the short request on the consent card: never your name, contact details or chat. Their agents run on this site's model router, or on your own key if you add one, which never goes to the partner.</span>
+        </div>
+        <div class="prompts" aria-label="Try one">
+          <button type="button" data-prompt="Book me a dental check up on the first morning of my trip.">Book a dentist</button>
+          <button type="button" data-prompt="What is on my trip plan?">My trip plan</button>
+          <button type="button" data-prompt="Which agent sites do you work with?">Partner agent sites</button>
+          <button type="button" data-prompt="Can you pay for my hotel?">Something it cannot do</button>
+        </div>
+        <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band" id="discover">
+      <div class="wrap two">
+        <div>
+          <span class="eyebrow">Agent sites</span>
+          <h2>Found by URL, not by a platform</h2>
+          <p class="lead2">There is no central registry. An agent site publishes <code>agent-manifest.json</code> next to its pages. A network URL is the folder that holds it plus the network name. Your concierge reads the manifest, picks the exact network name, fetches the data only network, validates it and only then runs it.</p>
+          <h3>Partners this concierge calls</h3>
+          <ul class="partners" id="partner-list"></ul>
+        </div>
+        <div class="panel">
+          <h3>Inspect any agent site</h3>
+          <p class="muted">Reads the public files with no cookies, only when you press the button.</p>
+          <form id="discover-form" class="disc-form">
+            <label for="discover-url" class="sr">Agent site address</label>
+            <input id="discover-url" type="url" value="https://agentdesk-oakwood.pages.dev/" required>
+            <button class="btn gold" type="submit">Discover</button>
+          </form>
+          <div id="discover-out" class="disc-out"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec how" id="how">
+      <div class="wrap">
+        <div class="sec-h">
+          <span class="eyebrow">How it works</span>
+          <h2>Agent to agent, across two websites</h2>
+          <p>Two separate sites on two origins, both following the Worldwide Agentic Web MVP spec (profile 0.3). Here is what happens when you ask for a dentist.</p>
+        </div>
+        <ol class="steps">
+          <li><b>1. Plan</b><span>The concierge agent reads your trip plan through a registered site action and picks a date.</span></li>
+          <li><b>2. Ask you</b><span>Before any contact, a consent card names Oakwood Family Dental, its host and the exact request. Nothing is fetched until you allow it.</span></li>
+          <li><b>3. Discover</b><span>The runtime reads <a href="https://agentdesk-oakwood.pages.dev/agent-manifest.json">Oakwood's manifest</a>, selects the network named <code>oakwood_dental</code> exactly, and fetches and validates <a href="https://agentdesk-oakwood.pages.dev/oakwood_dental.network.json">its network JSON</a>.</span></li>
+          <li><b>4. Run here</b><span>Oakwood's receptionist runs in this tab on this site's router (or your key). It reads live slots through Oakwood's action bridge, a hidden frame on Oakwood's own origin.</span></li>
+          <li><b>5. Book safely</b><span>The booking opens in Oakwood's own window, where you type the patient's details. The concierge gets the time back, the reference comes to you as private context, and the trip planner agent adds it to your plan.</span></li>
+        </ol>
+        <div class="links-row">
+          <a class="btn line light" href="https://agentdesk-oakwood.pages.dev/">Open Oakwood Family Dental</a>
+          <a class="btn line light" href="links.json">links.json</a>
+          <a class="btn line light" href="lagos_concierge.hocon">lagos_concierge.hocon</a>
+          <a class="btn line light" href=".well-known/nsdeploy.json">.well-known/nsdeploy.json</a>
+          <a class="btn line light" href="https://github.com/bobbiejoe0/agentdesk">Source on GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Lagos Concierge is fictional. Concept design by Testimony Emmanuel.</span>
+      <span>Part of <a href="https://github.com/bobbiejoe0/agentdesk">AgentDesk</a>, MIT licensed. Browser runtime from the agentify-website skill (Apache 2.0).</span>
+    </div>
+  </footer>
+</body>
+</html>
